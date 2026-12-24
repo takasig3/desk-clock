@@ -96,13 +96,39 @@ main.world-horizontal #worldBoard .clock-value{min-height:60px}
 #worldBoard .clock-value .clock-add{position:absolute;top:50%;right:0;transform:translateY(-50%);width:20px;height:30px;padding:0;border:0;background:transparent;color:var(--muted);font-size:25px;font-weight:300;line-height:1;z-index:1}
 main.has-add #worldBoard .clock-value,main.has-add #worldBoard #clockArea.clock-value{padding-inline:20px}
 main.has-add #worldBoard .clock-value #digital,main.has-add #worldBoard .clock-value .world-time{font-size:clamp(18px,calc(19cqi - 5px),49px)}
+
+/* Presets and presentation mode */
+#presetBar{display:flex;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid var(--line)}
+#presetBar select{flex:1;min-width:0;height:30px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--text);padding:0 4px;font-size:12px}
+#presetBar button{display:inline-flex;align-items:center;justify-content:center;height:30px;width:29px;padding:0;background:transparent;border:0;color:var(--muted)}
+#presetBar button:disabled{opacity:.35;cursor:default}
+#presetBar svg,#fullExit svg{width:18px;height:18px}
+#presetStatus{font-size:11px;color:var(--muted);margin:4px 0;text-align:center;overflow-wrap:anywhere}
+#presetStatus:empty{display:none}
+#fullExit{display:none}
+#worldBoard [hidden],#presetBar [hidden]{display:none!important}
+main.full-clock{position:fixed;inset:0;z-index:1000;width:100%;max-width:none;min-width:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:6px;background:var(--paper);overflow:hidden}
+main.full-clock header,main.full-clock #presetBar,main.full-clock #presetStatus,main.full-clock #quickCity,main.full-clock .wake,main.full-clock #ad,main.full-clock #settings,main.full-clock #guide{display:none!important}
+main.full-clock #fullExit{display:flex;flex:none;align-items:center;justify-content:center;align-self:flex-end;border:0;background:transparent;color:var(--muted);height:30px;width:34px;padding:0}
+main.full-clock #worldBoard{display:grid;flex:1;min-height:0;width:100%;align-items:stretch;justify-content:stretch;grid-template-columns:repeat(var(--fs-cols,1),minmax(0,1fr));grid-template-rows:repeat(var(--fs-rows,1),minmax(96px,1fr));gap:4px;padding:0;overflow:auto}
+main.full-clock #worldBoard .primary-clock,main.full-clock #worldBoard .world-card{max-width:none;width:100%;min-width:0;min-height:0;padding:3px;gap:2px;justify-content:center;align-items:center;overflow:hidden}
+main.full-clock #worldBoard .clock-card-top{display:block;width:100%;min-height:0}
+main.full-clock #worldBoard .clock-card-top .world-city{font-size:clamp(11px,min(5cqi,calc(var(--fs-cell-height,180px)*.11)),48px);min-height:0;line-height:1.2;pointer-events:none}
+main.full-clock #worldBoard .world-city::after,main.full-clock #worldBoard .clock-minus,main.full-clock #worldBoard .clock-add{display:none!important}
+main.full-clock #worldBoard .clock-value,main.full-clock #worldBoard #clockArea.clock-value{padding:0;min-height:0;width:100%;gap:0}
+main.full-clock #worldBoard .clock-value #digital,main.full-clock #worldBoard .clock-value .world-time{font-size:clamp(16px,min(18cqi,calc(var(--fs-cell-height,180px)*.45)),380px);letter-spacing:.045em}
+main.full-clock #worldBoard .clock-value #analog,main.full-clock #worldBoard .clock-value .world-face{width:min(94%,calc(var(--fs-cell-height,180px)*.73));max-width:none;height:auto}
+main.full-clock #worldBoard .clock-details,main.full-clock #worldBoard .clock-details.info{min-height:0;grid-template-rows:auto auto;gap:2px;width:100%;white-space:normal}
+main.full-clock #worldBoard .clock-date,main.full-clock #worldBoard .info #date{font-size:clamp(10px,min(5cqi,calc(var(--fs-cell-height,180px)*.09)),34px)}
+main.full-clock #worldBoard .clock-extra{font-size:clamp(9px,min(3.5cqi,calc(var(--fs-cell-height,180px)*.07)),24px)}
+main.full-clock #worldBoard .weather{visibility:hidden}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Desk Clock","url":"https://clock.p-layout.com/ja/","description":"複数都市の時刻を確認できる無料のブラウザ時計。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script></head>
-<body><main aria-label="Desk Clock"><header><h1 class="brand">Desk Clock</h1><div class="tools"><button id="mode" type="button" aria-label="時計表示を切り替える" title="アナログ・デジタル切替">アナログ</button><button id="popup" type="button" hidden title="広告なしの小窓を開く（ブラウザの操作バーは残ります）">小窓で開く</button><button id="config" type="button" aria-label="設定" aria-expanded="false" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.5" fill="var(--paper)"/><circle cx="15" cy="16" r="2.5" fill="var(--paper)"/></svg></button><a class="lang" id="langLink" href="/en/?lang=en" lang="en" hreflang="en" title="English">EN</a></div></header>
+<body><main aria-label="Desk Clock"><header><h1 class="brand">Desk Clock</h1><div class="tools"><button id="mode" type="button" aria-label="時計表示を切り替える" title="アナログ・デジタル切替">アナログ</button><button id="popup" type="button" hidden title="広告なしの小窓を開く（ブラウザの操作バーは残ります）">小窓で開く</button><button id="config" type="button" aria-label="設定" aria-expanded="false" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.5" fill="var(--paper)"/><circle cx="15" cy="16" r="2.5" fill="var(--paper)"/></svg></button><a class="lang" id="langLink" href="/en/?lang=en" lang="en" hreflang="en" title="English">EN</a></div></header><div id="presetBar"><select id="presetSelect" aria-label="時計のプリセット"></select><button id="presetSave" type="button" title="マイプリセットに保存" aria-label="マイプリセットに保存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h14l2 2v14H4z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></svg></button><button id="presetDelete" type="button" title="マイプリセットを削除" aria-label="マイプリセットを削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7m4-7v7"/></svg></button><button id="presetShare" type="button" title="共有URLをコピー" aria-label="共有URLをコピー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></button><button id="fullToggle" type="button" title="全画面表示" aria-label="全画面表示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div><p id="presetStatus" role="status"></p><button id="fullExit" type="button" title="全画面を終了" aria-label="全画面を終了"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button>
 <section id="quickCity" aria-label="時計を追加" hidden><select id="quickRegion" aria-label="地域"></select><select id="quickChoice" aria-label="都市"></select><button id="quickCancel" type="button" aria-label="閉じる" title="閉じる">×</button><button id="quickAdd" type="button" aria-label="追加" title="追加">+</button></section><div id="worldBoard"><button id="addWorld" class="clock-add" hidden type="button" title="世界時計の都市を追加" aria-label="世界時計の都市を追加">+</button><div class="primary-clock" id="localCard"><div class="clock-card-top" id="localTop"></div><section class="clock-value" id="clockArea" aria-label="現在時刻"><svg id="analog" viewBox="0 0 120 120" role="img" aria-label="アナログ時計"><g id="ticks"></g><g id="numbers"></g><g class="clock-period-icon" transform="translate(60 86)" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><title></title><g class="day-icon"><circle r="2.65"/><path d="M0 -5.2V-4 M0 4V5.2 M-5.2 0H-4 M4 0H5.2 M-3.7 -3.7L-2.85 -2.85 M3.7 3.7L2.85 2.85 M-3.7 3.7L-2.85 2.85 M3.7 -3.7L2.85 -2.85"/></g><g class="night-icon" style="display:none"><path d="M-.9 -4.41 A4.5 4.5 0 1 0 4.41 .9 A3.8 3.8 0 0 1 -.9 -4.41Z" stroke-width=".65" stroke-linejoin="miter" stroke-miterlimit="3"/></g></g><line id="hourHand" x1="60" y1="60" x2="60" y2="32" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><line id="minuteHand" x1="60" y1="60" x2="60" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line id="secondHand" x1="60" y1="67" x2="60" y2="12" stroke="#999" stroke-width="1" stroke-linecap="round"/><circle cx="60" cy="60" r="2" fill="currentColor"/></svg><div id="digital"><span id="hm">--:--</span><span id="seconds">--</span><span id="ampm" hidden></span></div></section>
 <div class="info clock-details"><time class="clock-date" id="date">--/--（--）</time><a class="weather clock-extra" id="weather" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer">天気取得中…</a></div></div><div id="worldList" hidden></div></div>
 <div class="wake"><span class="status" role="status"><span class="dot" id="dot"></span><span id="statusText">スリープ防止 OFF</span></span><button id="wakeButton" type="button" aria-pressed="false">開始</button><div class="foot-actions"><button id="guideToggle" type="button" aria-expanded="false">使い方</button><a class="privacy-link" href="/privacy.html">プライバシー</a></div></div>
 <div id="ad" aria-label="広告予定枠 320×50ピクセル"><span>広告掲載予定枠</span><small>320 × 50 px · 未配信</small></div>
-<section id="settings" hidden><section id="worldSettings"><h2>世界時計</h2><div class="setting"><label for="worldLayout">並べ方</label><select id="worldLayout"><option value="vertical">縦組み</option><option value="horizontal">横組み（自動折返し）</option></select></div><p id="worldStatus" class="world-hint" role="status"></p><div id="worldEdit"></div></section><div class="setting"><label for="style">時計表示</label><select id="style"><option value="digital">デジタル</option><option value="analog">アナログ</option></select></div><div class="setting"><label for="hourFormat">時刻形式</label><select id="hourFormat"><option value="24">24時間</option><option value="12">12時間（AM/PM）</option></select></div><div class="setting"><label for="theme">配色</label><select id="theme"><option value="light">ライト</option><option value="dark">ダーク</option><option value="auto">システムに合わせる</option></select></div><div class="setting"><label for="city">天気予報の地域</label><select id="city"></select></div><div class="setting"><label for="autoLocation">現在地を自動取得</label><div class="location-controls"><input id="autoLocation" type="checkbox"><button id="locateNow" type="button">現在地を取得</button></div></div><p id="locationStatus" class="location-note" role="status">許可すると最寄りの対応地域を選択します。座標は保存・送信しません。</p><div class="setting"><label for="secondsPref">秒を表示</label><input id="secondsPref" type="checkbox"></div><div class="setting"><label for="weatherPref">天気を表示</label><input id="weatherPref" type="checkbox"></div><div class="setting"><label for="resumePref">表示復帰時に自動で再開</label><input id="resumePref" type="checkbox"></div><p class="help">スリープ防止は、時計を表示している間、画面が自動で暗くなる・消えることを防ぐ機能です。「開始」を押すと有効になります。別のタブや最小化で停止する場合があります。パソコン本体の強制スリープや会社の強制ロックは解除できません。</p><p class="help">天気：<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁の予報</a>（短く表示）。日本の地域は15分ごとに予報を確認します。海外の地域は現地の気象機関へのリンクを表示します。</p><p class="help">通常のブラウザウィンドウを手動で縮めてご利用ください。320×50pxの広告予定枠を含めて横幅320pxに収まります。設定は自動保存されます。</p><div class="reset"><button id="reset" type="button">初期設定に戻す</button><button id="closeSettings" type="button">設定を閉じる</button></div></section>
+<section id="settings" hidden><section id="worldSettings"><h2>世界時計</h2><div class="setting"><label for="worldLayout">並べ方</label><select id="worldLayout"><option value="vertical">縦組み</option><option value="horizontal">横組み（自動折返し）</option></select></div><p id="worldStatus" class="world-hint" role="status"></p><div id="worldEdit"></div><p class="world-hint">宇宙時計：ISSはUTC、火星はNASA Mars24に基づく平均太陽時の概算です。月の協定月時（LTC）は標準化中です。 <a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html" target="_blank" rel="noopener">NASA Mars24</a> · <a href="https://www.nasa.gov/communicating-with-missions/lunar-time/" target="_blank" rel="noopener">LTC</a></p></section><div class="setting"><label for="style">時計表示</label><select id="style"><option value="digital">デジタル</option><option value="analog">アナログ</option></select></div><div class="setting"><label for="hourFormat">時刻形式</label><select id="hourFormat"><option value="24">24時間</option><option value="12">12時間（AM/PM）</option></select></div><div class="setting"><label for="theme">配色</label><select id="theme"><option value="light">ライト</option><option value="dark">ダーク</option><option value="auto">システムに合わせる</option></select></div><div class="setting"><label for="city">天気予報の地域</label><select id="city"></select></div><div class="setting"><label for="autoLocation">現在地を自動取得</label><div class="location-controls"><input id="autoLocation" type="checkbox"><button id="locateNow" type="button">現在地を取得</button></div></div><p id="locationStatus" class="location-note" role="status">許可すると最寄りの対応地域を選択します。座標は保存・送信しません。</p><div class="setting"><label for="secondsPref">秒を表示</label><input id="secondsPref" type="checkbox"></div><div class="setting"><label for="weatherPref">天気を表示</label><input id="weatherPref" type="checkbox"></div><div class="setting"><label for="resumePref">表示復帰時に自動で再開</label><input id="resumePref" type="checkbox"></div><p class="help">スリープ防止は、時計を表示している間、画面が自動で暗くなる・消えることを防ぐ機能です。「開始」を押すと有効になります。別のタブや最小化で停止する場合があります。パソコン本体の強制スリープや会社の強制ロックは解除できません。</p><p class="help">天気：<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁の予報</a>（短く表示）。日本の地域は15分ごとに予報を確認します。海外の地域は現地の気象機関へのリンクを表示します。</p><p class="help">通常のブラウザウィンドウを手動で縮めてご利用ください。320×50pxの広告予定枠を含めて横幅320pxに収まります。設定は自動保存されます。</p><div class="reset"><button id="reset" type="button">初期設定に戻す</button><button id="closeSettings" type="button">設定を閉じる</button></div></section>
 <p id="popupMessage" class="mini-note" hidden>小窓がブロックされました。ブラウザから許可するか、ウィンドウを手動で縮めてください。</p><details id="guide" class="guide"><summary>使い方・動作環境</summary><h2>PC・Macのスリープ防止時計</h2><p>Desk Clockは、作業中に時刻を確認しながら画面が自動で消えるのを防ぐ無料のブラウザ時計です。インストールやログインは不要です。</p><h3>画面のスリープを防ぐ方法</h3><ol><li>時計を開き「開始」を押します。</li><li>「スリープ防止 ON」と表示されたことを確認します。</li><li>不要になったら「停止」を押してください。</li></ol><p>対応するHTTPS環境でScreen Wake Lock APIを使用しています。タブを隠すと停止する場合があり、OSや会社の強制ロックには対応しません。電源設定やバッテリー残量によっても動作は変わります。</p><h3>仕事中に小さく表示するには</h3><p>通常のブラウザウィンドウを手動で縮め、画面の隅に置いてください。時計・天気・広告予定枠を横幅320pxに収めています。ブラウザ本体によってはより大きい最小ウィンドウサイズが設定されています。</p><p>時計の秒表示・アナログ／デジタル、12/24時間形式、配色、天気予報の地域は設定から変更できます。</p><h3>世界時計：複数都市の時間を比較</h3><p>「＋」で時計を追加し、都市名をクリックして地域別の都市リストから変更できます。都市数の上限は設けていません。海外の取引先、リモートチーム、旅行先や家族の時刻を横並び・縦並びで確認できます。サマータイムは各タイムゾーンに合わせて自動計算します。時計には現地の日付と時差も表示されます。</p><p><a href="/privacy.html">プライバシーポリシー</a></p><ul><li><a href="/ja/world-clock/">世界時計・複数都市の時差比較</a></li><li><a href="/ja/screen-awake/">PC・Macのスリープ防止時計</a></li><li><a href="/ja/compact-clock/">小型ブラウザ時計・デスク用</a></li></ul><p><a lang="es" href="/es/world-clock/">Español</a> · <a lang="de" href="/de/world-clock/">Deutsch</a> · <a lang="fr" href="/fr/world-clock/">Français</a></p></details></main>
 <script>
 'use strict';
@@ -145,10 +171,26 @@ for(let i=0;i<12;i++){if(i%3===0)continue;const a=i*Math.PI/6;const el=document.
 for(const i of [3,6,9,12]){const a=i*Math.PI/6;const el=document.createElementNS(svgNS,'text');for(const [k,v] of Object.entries({x:60+Math.sin(a)*49,y:60-Math.cos(a)*49+3.9,'text-anchor':'middle','font-size':11,fill:'currentColor'}))el.setAttribute(k,v);el.textContent=i;$('numbers').append(el)}
 
 const commonZones={"Asia/Tokyo":["東京","Tokyo"],"Asia/Seoul":["ソウル","Seoul"],"Asia/Shanghai":["上海","Shanghai"],"Asia/Hong_Kong":["香港","Hong Kong"],"Asia/Taipei":["台北","Taipei"],"Asia/Singapore":["シンガポール","Singapore"],"Asia/Manila":["マニラ","Manila"],"Asia/Bangkok":["バンコク","Bangkok"],"Asia/Jakarta":["ジャカルタ","Jakarta"],"Asia/Kolkata":["インド（コルカタ）","Kolkata"],"Asia/Dubai":["ドバイ","Dubai"],"Europe/London":["ロンドン","London"],"Europe/Paris":["パリ","Paris"],"Europe/Berlin":["ベルリン","Berlin"],"Europe/Rome":["ローマ","Rome"],"Europe/Madrid":["マドリード","Madrid"],"Europe/Amsterdam":["アムステルダム","Amsterdam"],"Europe/Istanbul":["イスタンブール","Istanbul"],"Africa/Cairo":["カイロ","Cairo"],"Africa/Johannesburg":["ヨハネスブルグ","Johannesburg"],"America/New_York":["ニューヨーク","New York"],"America/Los_Angeles":["ロサンゼルス","Los Angeles"],"America/Chicago":["シカゴ","Chicago"],"America/Denver":["デンバー","Denver"],"America/Toronto":["トロント","Toronto"],"America/Vancouver":["バンクーバー","Vancouver"],"America/Mexico_City":["メキシコシティ","Mexico City"],"America/Sao_Paulo":["サンパウロ","São Paulo"],"Pacific/Honolulu":["ホノルル","Honolulu"],"Australia/Sydney":["シドニー","Sydney"],"Australia/Perth":["パース","Perth"],"Pacific/Auckland":["オークランド","Auckland"],"UTC":["協定世界時","UTC"]}, languageIndex=0;
-const zoneLabel=zone=>commonZones[zone]?.[languageIndex]||zone.split('/').pop().replace(/_/g,' ');const displayZone=zone=>commonZones[zone]?.[1]||zone.split('/').pop().replace(/_/g,' ');
+const zoneLabel=zone=>commonZones[zone]?.[languageIndex]||zone.split('/').pop().replace(/_/g,' ');const displayZone=zone=>spaceZones[zone]?.name||commonZones[zone]?.[1]||zone.split('/').pop().replace(/_/g,' ');
 let presets=Object.keys(commonZones);try{presets=[...new Set([...presets,...Intl.supportedValuesOf('timeZone')])]}catch{}
 function validZone(zone){if(typeof zone!=='string'||zone.length>80)return false;try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}
-function cleanWorld(){prefs.world=Array.isArray(prefs.world)?prefs.world.filter(x=>x&&validZone(x.zone)).map(x=>({zone:x.zone,name:typeof x.name==='string'?x.name.trim().slice(0,35):''})):[];prefs.worldLayout=prefs.worldLayout==='horizontal'?'horizontal':'vertical'}
+
+const spaceZones={
+ 'Space/ISS':{name:'ISS',label:languageIndex===0?'国際宇宙ステーション / ISS':'International Space Station (ISS)',kind:'iss'},
+ 'Space/Mars':{name:'Mars',label:languageIndex===0?'火星 / Mars':'Mars (MTC)',kind:'mars',longitude:0},
+ 'Space/Perseverance':{name:'Perseverance',label:languageIndex===0?'火星探査機 / Perseverance':'Perseverance rover',kind:'mars',longitude:77.4508}
+};
+function validClockZone(zone){return Object.hasOwn(spaceZones,zone)||validZone(zone)}
+function marsParts(d,longitude){
+ // NASA Mars24 C-2, C-3. Approximate TT-UTC=69.184 s (valid since 2017 absent new leap seconds).
+ const jd=2440587.5+(d.getTime()+69184)/86400000;
+ const msd=(jd-2451549.5)/1.0274912517+44796-0.0009626;
+ const local=msd+longitude/360;
+ const seconds=Math.floor(((local%1+1)%1)*86400);
+ return {h:Math.floor(seconds/3600),m:Math.floor(seconds/60)%60,s:seconds%60,sol:Math.floor(msd)};
+}
+
+function cleanWorld(){prefs.world=Array.isArray(prefs.world)?prefs.world.filter(x=>x&&validClockZone(x.zone)).map(x=>({zone:x.zone,name:typeof x.name==='string'?x.name.trim().slice(0,35):''})):[];prefs.worldLayout=prefs.worldLayout==='horizontal'?'horizontal':'vertical'}
 cleanWorld();if(prefs.localVisible!==false||!prefs.world.length)prefs.localVisible=true;if(!validZone(prefs.localZone))prefs.localZone='';if(typeof prefs.localName!=='string')prefs.localName='';
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e}
 const worldRows=[];
@@ -156,31 +198,32 @@ const getParts=(fmt,date)=>Object.fromEntries(fmt.formatToParts(date).map(x=>[x.
 function localDay(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 function dayNumber(parts){return Date.UTC(+parts.year,+parts.month-1,+parts.day)}
 function zoneTime(d,entry){const p=getParts(entry.time,d),q=getParts(entry.dateParts,d);const h=+p.hour,m=+p.minute,s=+p.second;const local=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())-Date.UTC(+q.year,+q.month-1,+q.day,h,m,s))/60000);const diff=-local;const abs=Math.abs(diff);const offset=(diff<0?'−':'+')+Math.floor(abs/60)+':'+String(abs%60).padStart(2,'0');const day=Math.round((dayNumber(q)-localDay(d))/86400000);return {h,m,s,offset,day}}
-function tickWorld(d=new Date()){for(const row of worldRows){const {h,m,s,offset,day}=zoneTime(d,row);const is12=prefs.hourFormat==='12';row.hm.textContent=(is12?String(h%12||12):String(h).padStart(2,'0'))+':'+String(m).padStart(2,'0');row.sec.textContent=String(s).padStart(2,'0');row.sec.hidden=!prefs.seconds;row.period.textContent=h<12?'AM':'PM';row.period.hidden=!is12;row.dateText.textContent=formatClockDate(d,row.zone,row.date);row.meta.textContent=offset+'h'+(day?' · '+(day>0?'+':'')+day+"日":'');if(row.face){updateDayNight(row.face,h);row.hour.setAttribute('transform','rotate('+((h%12)*30+m/2+s/120)+' 60 60)');row.minute.setAttribute('transform','rotate('+(m*6+s/10)+' 60 60)');row.second.setAttribute('transform','rotate('+(s*6)+' 60 60)');row.second.style.display=prefs.seconds?'':'none'}}}
+function tickWorld(d=new Date()){for(const row of worldRows){const extra=spaceZones[row.zone];const {h,m,s,offset,day,sol}=extra?.kind==='mars'?marsParts(d,extra.longitude):zoneTime(d,row);const is12=prefs.hourFormat==='12';row.hm.textContent=(is12?String(h%12||12):String(h).padStart(2,'0'))+':'+String(m).padStart(2,'0');row.sec.textContent=String(s).padStart(2,'0');row.sec.hidden=!prefs.seconds;row.period.textContent=h<12?'AM':'PM';row.period.hidden=!is12;row.dateText.textContent=extra?.kind==='mars'?'MSD '+sol:formatClockDate(d,extra?.kind==='iss'?'UTC':row.zone,row.date);row.meta.textContent=extra?extra.kind==='iss'?'UTC':row.zone==='Space/Mars'?'MTC · 概算':'LMST · 概算':offset+'h'+(day?' · '+(day>0?'+':'')+day+"日":'');if(row.face){updateDayNight(row.face,h);row.hour.setAttribute('transform','rotate('+((h%12)*30+m/2+s/120)+' 60 60)');row.minute.setAttribute('transform','rotate('+(m*6+s/10)+' 60 60)');row.second.setAttribute('transform','rotate('+(s*6)+' 60 60)');row.second.style.display=prefs.seconds?'':'none'}}}
 
 const cityAliases=[["Asia/Tokyo","大阪","Osaka"],["Asia/Tokyo","京都","Kyoto"],["Asia/Tokyo","札幌","Sapporo"],["Asia/Shanghai","北京","Beijing"],["America/New_York","ワシントンD.C.","Washington DC"],["America/Los_Angeles","サンフランシスコ","San Francisco"],["America/Los_Angeles","シアトル","Seattle"],["Asia/Kolkata","ニューデリー","New Delhi"],["Asia/Kolkata","ムンバイ","Mumbai"],["Asia/Ho_Chi_Minh","ハノイ","Hanoi"],["Australia/Sydney","メルボルン","Melbourne"],["Africa/Johannesburg","ケープタウン","Cape Town"],["America/Sao_Paulo","リオデジャネイロ","Rio de Janeiro"]];
-const regionNames={Arctic:"北極",Asia:"アジア",Europe:"ヨーロッパ",America:"南北アメリカ",Africa:"アフリカ",Australia:"オーストラリア",Pacific:"太平洋・オセアニア",Indian:"インド洋",Atlantic:"大西洋",Antarctica:"南極",Other:"その他"};
+const regionNames={Space:"宇宙",Arctic:"北極",Asia:"アジア",Europe:"ヨーロッパ",America:"南北アメリカ",Africa:"アフリカ",Australia:"オーストラリア",Pacific:"太平洋・オセアニア",Indian:"インド洋",Atlantic:"大西洋",Antarctica:"南極",Other:"その他"};
 const choices=new Map();
 for(const z of presets){if(!validZone(z))continue;const name=displayZone(z);choices.set(z,{zone:z,name:'',label:zoneLabel(z)+(languageIndex===0&&zoneLabel(z)!==name?' / '+name:''),region:z.includes('/')?z.split('/')[0]:'Other'})}
 for(const [z,jp,en] of cityAliases){if(validZone(z))choices.set(z+'|'+en,{zone:z,name:en,label:languageIndex===0?jp+' / '+en:en,region:z.split('/')[0]})}
+for(const [zone,info] of Object.entries(spaceZones))choices.set(zone,{zone,name:'',label:info.label,region:'Space'});
 const regions=[...new Set([...choices.values()].map(x=>x.region))].sort((a,b)=>Object.keys(regionNames).indexOf(a)-Object.keys(regionNames).indexOf(b));
 function clockCount(){return prefs.world.length+(prefs.localVisible?1:0)}
 function removeClock(index){if(clockCount()<=1)return;if(index===null)prefs.localVisible=false;else prefs.world.splice(index,1);changeWorld()}
-function changeWorld(){if(!prefs.world.length)prefs.localVisible=true;save();renderWorld()}
+function changeWorld(){if(!prefs.world.length)prefs.localVisible=true;clearPresetSelection();save();renderWorld()}
 const addWorldButton=$('addWorld');let editingIndex=undefined,editTrigger=null;
 function localTitle(){return prefs.localName||displayZone(prefs.localZone||locale||'UTC')}
 function cardTop(city,index){const top=element('div','clock-card-top');const blank=element('span'),minus=element('button','clock-minus','−'),label=element('button','world-city',city);minus.type=label.type='button';minus.title="この時計を削除";minus.setAttribute('aria-label',minus.title+' '+city);minus.hidden=clockCount()<=1;minus.onclick=()=>removeClock(index);label.title="都市を変更";label.setAttribute('aria-label',label.title+' '+city);label.onclick=()=>openQuick(index,label);top.append(blank,label,minus);return top}
 function renderQuick(preselect){const select=$('quickChoice'),region=$('quickRegion').value;select.replaceChildren();if(region==='__local'){const o=element('option','',"端末のタイムゾーン");o.value='__local';select.append(o)}else{for(const [id,x] of [...choices.entries()].filter(([id,x])=>x.region===region).sort((a,b)=>a[1].label.localeCompare(b[1].label,document.documentElement.lang))){const o=element('option','',x.label);o.value=id;select.append(o)}}if(preselect&&[...select.options].some(o=>o.value===preselect))select.value=preselect;$('quickAdd').disabled=!select.value}
 function openQuick(index=undefined,trigger=null){editingIndex=index;editTrigger=trigger||addWorldButton;const region=$('quickRegion');region.replaceChildren();if(index===null||!prefs.localVisible){const o=element('option','',"端末の時刻");o.value='__local';region.append(o)}for(const z of regions){const o=element('option','',regionNames[z]||z);o.value=z;region.append(o)}const item=index===null?{zone:prefs.localZone||locale,name:prefs.localName}:Number.isInteger(index)?prefs.world[index]:null;const selected=item&&(choices.has(item.zone+'|'+item.name)?item.zone+'|'+item.name:item.zone);region.value=item?(index===null&&!prefs.localZone?'__local':choices.get(selected)?.region||'Asia'):'Asia';if(!region.value)region.selectedIndex=0;$('quickCity').hidden=false;const confirmButton=$('quickAdd'),adding=index===undefined;confirmButton.textContent=adding?"+":"✓";confirmButton.setAttribute('aria-label',adding?"追加":"変更");confirmButton.title=adding?"追加":"変更";$('quickCity').setAttribute('aria-label',adding?"時計を追加":"都市を変更");renderQuick(selected);region.focus()}
 function closeQuick(){$('quickCity').hidden=true;if(editTrigger?.isConnected)editTrigger.focus()}
-function addQuick(){const choice=$('quickChoice').value;if(!choice)return;const item=choices.get(choice);if(choice!=='__local'&&!item)return;if(editingIndex===undefined){if(choice==='__local'){prefs.localVisible=true;prefs.localZone='';prefs.localName=''}else prefs.world.push({zone:item.zone,name:item.name})}else if(editingIndex===null){prefs.localZone=choice==='__local'?'':item.zone;prefs.localName=choice==='__local'?'':item.name}else if(Number.isInteger(editingIndex)&&prefs.world[editingIndex]){if(choice==='__local'){prefs.world.splice(editingIndex,1);prefs.localVisible=true;prefs.localZone='';prefs.localName=''}else prefs.world[editingIndex]={zone:item.zone,name:item.name}}const adding=editingIndex===undefined;closeQuick();save();apply();if(adding)addWorldButton.focus()}
+function addQuick(){const choice=$('quickChoice').value;if(!choice)return;const item=choices.get(choice);if(choice!=='__local'&&!item)return;if(editingIndex===undefined){if(choice==='__local'){prefs.localVisible=true;prefs.localZone='';prefs.localName=''}else prefs.world.push({zone:item.zone,name:item.name})}else if(editingIndex===null&&item&&spaceZones[item.zone]){prefs.localVisible=false;prefs.world.unshift({zone:item.zone,name:item.name})}else if(editingIndex===null){prefs.localZone=choice==='__local'?'':item.zone;prefs.localName=choice==='__local'?'':item.name}else if(Number.isInteger(editingIndex)&&prefs.world[editingIndex]){if(choice==='__local'){prefs.world.splice(editingIndex,1);prefs.localVisible=true;prefs.localZone='';prefs.localName=''}else prefs.world[editingIndex]={zone:item.zone,name:item.name}}const adding=editingIndex===undefined;closeQuick();clearPresetSelection();save();apply();if(adding)addWorldButton.focus()}
 $('quickRegion').onchange=()=>renderQuick();$('quickChoice').onchange=()=>{$('quickAdd').disabled=!$('quickChoice').value};$('quickAdd').onclick=addQuick;$('quickCancel').onclick=closeQuick;$('quickCity').onkeydown=e=>{if(e.key==='Escape')closeQuick()};
 function formatClockDate(d,zone,formatter){const q=getParts(formatter||new Intl.DateTimeFormat('en-GB',{timeZone:zone,month:'numeric',day:'numeric',weekday:'short'}),d);return q.month+'.'+q.day+' '+q.weekday.toLowerCase()+'.'}
 function renderWorld(){const main=document.querySelector('main');const horizontal=prefs.worldLayout==='horizontal'&&clockCount()>1;main.classList.toggle('world-horizontal',horizontal);main.classList.toggle('analog-mode',prefs.style==='analog');main.style.setProperty('--clock-count',clockCount());main.style.setProperty('--world-width',Math.max(320,horizontal?clockCount()*236+16:320)+'px');$('worldLayout').value=prefs.worldLayout;$('worldList').hidden=!prefs.world.length;$('localCard').hidden=!prefs.localVisible;$('localTop').replaceChildren(...cardTop(localTitle(),null).children);addWorldButton.hidden=true;$('worldBoard').prepend(addWorldButton);main.classList.add('has-add');$('worldList').replaceChildren();$('worldEdit').replaceChildren();worldRows.length=0;
   for(const [idx,item] of prefs.world.entries()){
     const city=item.name||displayZone(item.zone),card=element('article','world-card'),details=element('div','clock-details'),dateText=element('div','clock-date'),meta=element('div','clock-extra'),value=element('div','clock-value'),clock=element('div','world-time'),hm=element('span'),sec=element('span','world-sec'),period=element('span','world-period');
     card.append(cardTop(city,idx));details.append(dateText,meta);clock.append(hm,sec,period);
-    const row={hm,sec,period,meta,dateText,zone:item.zone,time:new Intl.DateTimeFormat('en-GB',{timeZone:item.zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),dateParts:new Intl.DateTimeFormat('en-CA',{timeZone:item.zone,year:'numeric',month:'2-digit',day:'2-digit'}),date:new Intl.DateTimeFormat('en-GB',{timeZone:item.zone,weekday:'short',month:'numeric',day:'numeric'})};
+    const formatterZone=spaceZones[item.zone]?'UTC':item.zone;const row={hm,sec,period,meta,dateText,zone:item.zone,time:new Intl.DateTimeFormat('en-GB',{timeZone:formatterZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),dateParts:new Intl.DateTimeFormat('en-CA',{timeZone:formatterZone,year:'numeric',month:'2-digit',day:'2-digit'}),date:new Intl.DateTimeFormat('en-GB',{timeZone:formatterZone,weekday:'short',month:'numeric',day:'numeric'})};
     if(prefs.style==='analog'){const face=$('analog').cloneNode(true);row.hour=face.querySelector('#hourHand');row.minute=face.querySelector('#minuteHand');row.second=face.querySelector('#secondHand');face.removeAttribute('id');face.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));face.classList.add('world-face');face.removeAttribute('aria-label');face.setAttribute('aria-hidden','true');row.face=face;value.append(face)}
     value.append(clock);card.append(value,details);$('worldList').append(card);worldRows.push(row);
     const edit=element('div','world-edit'),name=element('span','',city);name.title=item.zone;edit.append(name);
@@ -190,7 +233,7 @@ function renderWorld(){const main=document.querySelector('main');const horizonta
     action('×',"削除",()=>{prefs.world.splice(idx,1);changeWorld()});
     $('worldEdit').append(edit)
   }
-  const visibleCards=[...$('worldBoard').querySelectorAll('.primary-clock,.world-card')].filter(card=>!card.hidden);if(visibleCards.length){const value=visibleCards.at(-1).querySelector('.clock-value');value.append(addWorldButton);addWorldButton.hidden=false} $('worldStatus').textContent=clockCount()+' '+"都市";tickWorld();
+  const visibleCards=[...$('worldBoard').querySelectorAll('.primary-clock,.world-card')].filter(card=>!card.hidden);if(visibleCards.length){const value=visibleCards.at(-1).querySelector('.clock-value');value.append(addWorldButton);addWorldButton.hidden=false} $('worldStatus').textContent=clockCount()+' '+"都市";tickWorld();if(typeof sizeFull==='function'&&fullView)sizeFull();
 }
 
 
@@ -217,7 +260,7 @@ function apply(){const dark=prefs.theme==='dark'||(prefs.theme==='auto'&&matchMe
 $('mode').onclick=()=>{prefs.style=prefs.style==='digital'?'analog':'digital';save();apply()};
 $('guideToggle').onclick=()=>{const g=$('guide');g.open=!g.open;$('guideToggle').setAttribute('aria-expanded',String(g.open));if(g.open)g.scrollIntoView({block:'nearest'})};function setSettings(open){$('settings').hidden=!open;$('config').setAttribute('aria-expanded',String(open));} $('config').onclick=()=>setSettings($('settings').hidden);$('closeSettings').onclick=()=>{setSettings(false);$('config').focus();};
 for(const [id,key] of Object.entries({style:'style',hourFormat:'hourFormat',theme:'theme',city:'city',secondsPref:'seconds',weatherPref:'weather',resumePref:'resume'})){$(id).onchange=()=>{prefs[key]=$(id).type==='checkbox'?$(id).checked:$(id).value;if(key==='city'){prefs.autoLocation=false;geoVersion++;$('locationStatus').textContent="手動で地域を設定しました。"}save();apply();if(['city','weather'].includes(key))fetchWeather();if(key==='weather'&&prefs.weather)autoLocate(false)}}
-$('reset').onclick=()=>{geoVersion++;prefs={...defaults,world:[]};save();release();apply();fetchWeather();autoLocate(false)};
+$('reset').onclick=()=>{geoVersion++;prefs={...defaults,world:[]};fillPresetMenu();save();release();apply();fetchWeather();autoLocate(false)};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
 $('popup').onclick=()=>{if(!isPopup)return;if(window.opener){window.close()}else{const normal=new URL(location.href);normal.searchParams.delete('window');location.replace(normal.href)}};
 
@@ -243,6 +286,95 @@ async function autoLocate(manual){
 }
 $('autoLocation').onchange=()=>{prefs.autoLocation=$('autoLocation').checked;geoVersion++;save();if(prefs.autoLocation)autoLocate(true);else locationStatus("自動取得を停止しました。")};
 $('locateNow').onclick=()=>{prefs.autoLocation=true;prefs.weather=true;save();apply();autoLocate(true)};
+
+
+/* Region sets, user presets and portable display state */
+const JP=document.documentElement.lang==='ja';
+const tr=(ja,en)=>JP?ja:en;
+const presetSets=[
+ ['world',tr('世界主要都市','World cities'),['Asia/Tokyo','Europe/London','America/New_York','America/Los_Angeles','Europe/Paris','Asia/Singapore']],
+ ['asia',tr('アジア','Asia'),['Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Hong_Kong','Asia/Singapore','Asia/Bangkok','Asia/Kolkata']],
+ ['europe',tr('ヨーロッパ','Europe'),['Europe/London','Europe/Paris','Europe/Berlin','Europe/Rome','Europe/Madrid','Europe/Helsinki']],
+ ['america',tr('北米','North America'),['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Toronto','Pacific/Honolulu']],
+ ['south-america',tr('南米','South America'),['America/Sao_Paulo','America/Argentina/Buenos_Aires','America/Santiago','America/Lima','America/Bogota']],
+ ['africa',tr('アフリカ','Africa'),['Africa/Cairo','Africa/Johannesburg','Africa/Nairobi','Africa/Lagos','Africa/Casablanca']],
+ ['oceania',tr('オセアニア','Oceania'),['Australia/Sydney','Australia/Perth','Pacific/Auckland']],
+ ['business',tr('海外ビジネス','Global business'),['Asia/Tokyo','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Europe/London','America/New_York']],
+ ['space',tr('宇宙','Space'),['Asia/Tokyo','Space/ISS','Space/Mars','Space/Perseverance']],
+ ['japan',tr('日本','Japan'),['Asia/Tokyo']],
+ ['local',tr('端末の時刻','Device time'),[locale||'UTC']]
+];
+const presetKey='desk-clock-my-presets-v1';
+function validSnapshot(x){
+ if(!x||typeof x!=='object'||!Array.isArray(x.clocks)||!x.clocks.length||x.clocks.some(c=>!c||!validClockZone(c.zone)))return null;
+ return {v:1,localVisible:x.localVisible!==false&&validZone(x.clocks[0].zone),clocks:x.clocks.map(c=>({zone:c.zone,name:typeof c.name==='string'?c.name.trim().slice(0,35):''})),style:x.style==='analog'?'analog':'digital',theme:['light','dark','auto'].includes(x.theme)?x.theme:'light',hourFormat:x.hourFormat==='12'?'12':'24',seconds:x.seconds!==false,worldLayout:x.worldLayout==='vertical'?'vertical':'horizontal'};
+}
+function snapshot(){return validSnapshot({localVisible:prefs.localVisible,clocks:[...(prefs.localVisible?[{zone:prefs.localZone||locale||'UTC',name:prefs.localName||''}]:[]),...prefs.world],style:prefs.style,theme:prefs.theme,hourFormat:prefs.hourFormat,seconds:prefs.seconds,worldLayout:prefs.worldLayout})}
+function applySnapshot(x,render=true){
+ const s=validSnapshot(x);if(!s)return false;
+ const [first,...rest]=s.clocks;
+ prefs.localVisible=s.localVisible;prefs.localZone=prefs.localVisible?first.zone:'';prefs.localName=prefs.localVisible?first.name:'';
+ prefs.world=prefs.localVisible?rest:s.clocks;
+ for(const k of ['style','theme','hourFormat','seconds','worldLayout'])prefs[k]=s[k];
+ if(render){closeQuick();save();apply()}return true;
+}
+let myPresets=[];
+try{const raw=JSON.parse(localStorage.getItem(presetKey)||'[]');if(Array.isArray(raw))myPresets=raw.filter(x=>x&&typeof x.name==='string'&&validSnapshot(x.set)).map(x=>({name:x.name.slice(0,60),set:validSnapshot(x.set)}))}catch{}
+function statusPreset(s){$('presetStatus').textContent=s}
+function writePresets(next){try{localStorage.setItem(presetKey,JSON.stringify(next));myPresets=next;return true}catch{statusPreset(tr('保存できませんでした。ブラウザの保存設定を確認してください。','Could not save. Check your browser storage settings.'));return false}}
+function fillPresetMenu(selected=''){
+ const menu=$('presetSelect');menu.replaceChildren();const placeholder=element('option','',tr('プリセット','Presets'));placeholder.value='';menu.append(placeholder);
+ const built=element('optgroup');built.label=tr('地域・宇宙','Regions & space');
+ for(const [id,label] of presetSets){const o=element('option','',label);o.value='b:'+id;built.append(o)}menu.append(built);
+ if(myPresets.length){const group=element('optgroup');group.label=tr('マイプリセット','My presets');for(const [i,x] of myPresets.entries()){const o=element('option','',x.name);o.value='m:'+i;group.append(o)}menu.append(group)}
+ menu.value=selected;if(menu.selectedIndex<0)menu.value='';$('presetDelete').disabled=!menu.value.startsWith('m:');
+}
+function regionSnapshot(zones){return {...snapshot(),localVisible:true,clocks:zones.filter(validClockZone).map(zone=>({zone,name:''})),worldLayout:'horizontal'}}
+function clearPresetSelection(){const menu=$('presetSelect');menu.value='';$('presetDelete').disabled=true;statusPreset('')}
+function loadPreset(){
+ const value=$('presetSelect').value;let set;
+ if(value.startsWith('b:')){const match=presetSets.find(x=>x[0]===value.slice(2));if(match)set=regionSnapshot(match[2])}
+ else if(value.startsWith('m:'))set=myPresets[Number(value.slice(2))]?.set;
+ $('presetDelete').disabled=!value.startsWith('m:');if(set&&applySnapshot(set))statusPreset('');
+}
+$('presetSelect').onchange=loadPreset;
+$('presetSave').onclick=()=>{
+ const s=snapshot();if(!s)return;
+ const name=prompt(tr('マイプリセットの名前','Name your preset'),'');if(!name||!name.trim())return;
+ const n=name.trim().slice(0,60),i=myPresets.findIndex(x=>x.name===n),next=myPresets.slice();
+ if(i>=0&&!confirm(tr('同名のプリセットを上書きしますか？','Replace this preset?')))return;
+ const index=i>=0?i:next.length;next[index]={name:n,set:s};if(writePresets(next)){fillPresetMenu('m:'+index);statusPreset(tr('保存しました','Preset saved'))}
+};
+$('presetDelete').onclick=()=>{
+ const value=$('presetSelect').value;if(!value.startsWith('m:'))return;
+ const i=Number(value.slice(2));if(!myPresets[i]||!confirm(tr('このプリセットを削除しますか？','Delete this preset?')))return;
+ const next=myPresets.filter((_,j)=>j!==i);if(writePresets(next)){fillPresetMenu();statusPreset(tr('削除しました','Preset deleted'))}
+};
+function shareUrl(){
+ const url=new URL(location.href);url.searchParams.delete('preview');url.searchParams.delete('window');
+ const params=new URLSearchParams();params.set('clock',JSON.stringify(snapshot()));url.hash=params.toString();return url.href;
+}
+$('presetShare').onclick=async()=>{
+ const url=shareUrl();try{await navigator.clipboard.writeText(url);statusPreset(tr('共有URLをコピーしました','Share URL copied'))}catch{prompt(tr('URLをコピーしてください','Copy this URL'),url)}
+};
+function importShared(){
+ const params=new URLSearchParams(location.hash.slice(1));const raw=params.get('clock');if(!raw)return;
+ try{if(!applySnapshot(JSON.parse(raw),false))throw Error('invalid');save();try{if(localStorage.getItem('desk-clock-v1')){params.delete('clock');const url=new URL(location.href);url.hash=params.toString();history.replaceState(null,'',url.href)}}catch{}statusPreset(tr('共有された時計を表示しています','Shared clocks loaded'))}catch{statusPreset(tr('共有URLを読み込めませんでした','Invalid shared clock URL'))}
+}
+let fullView=false,usedNativeFullscreen=false;
+function sizeFull(){
+ if(!fullView)return;const n=clockCount(),w=Math.max(1,innerWidth-12),h=Math.max(1,innerHeight-46);let cols=1,best=-1;
+ for(let c=1;c<=Math.min(n,Math.max(1,Math.floor(w/120)));c++){const r=Math.ceil(n/c),cw=w/c,ch=h/r;const score=prefs.style==='analog'?Math.min(cw,ch*.78):Math.min(cw/2.25,ch*.70);if(score>best){best=score;cols=c}}
+ const rows=Math.ceil(n/cols),main=document.querySelector('main');main.style.setProperty('--fs-cols',cols);main.style.setProperty('--fs-rows',rows);main.style.setProperty('--fs-cell-height',Math.max(96,(h-(rows-1)*4)/rows)+'px');
+}
+function setFull(on){fullView=on;document.querySelector('main').classList.toggle('full-clock',on);$('fullToggle').setAttribute('aria-pressed',String(on));if(on){closeQuick();sizeFull();$('fullExit').focus()}else{$('fullToggle').focus()}}
+$('fullToggle').onclick=async()=>{setFull(true);usedNativeFullscreen=false;try{if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();usedNativeFullscreen=!!document.fullscreenElement}}catch{}sizeFull()};
+async function exitFull(){setFull(false);usedNativeFullscreen=false;if(document.fullscreenElement&&document.exitFullscreen)try{await document.exitFullscreen()}catch{}}
+$('fullExit').onclick=exitFull;
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){usedNativeFullscreen=true}else if(usedNativeFullscreen){usedNativeFullscreen=false;setFull(false)}sizeFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullView){e.preventDefault();exitFull()}});
+window.addEventListener('resize',sizeFull);
+fillPresetMenu();if(!isPreview)importShared();
 
 apply();fetchWeather();autoLocate(false);if(prefs.resume&&prefs.wanted)acquire();else if(!prefs.resume){prefs.wanted=false;save();renderWake()}
 </script><script>if(!isPreview){const adScript=document.createElement('script');adScript.src='/ad-manager.js';document.body.append(adScript)}</script></body></html>
