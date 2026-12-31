@@ -168,7 +168,9 @@ body.live .card:last-child,body.full .card:last-child{padding-right:28px}
 <script src="/assets/v819/photos-26.js"></script>
 <script src="/assets/v819/photos-27.js"></script>
 <script src="/assets/v819/photos-28.js"></script>
+<script src="/assets/live-camera-catalog.js"></script>
 <script>
+(async function(){
 const ns='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={}) { const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);return a; }
 function makeFace() {
@@ -449,7 +451,24 @@ function photoRefreshTick(){
 function officialGallery(name){return photoRows(name);}
 for(const name of ['GOES-18 · UTC','SUN · SDO','SUN · SOHO'])city(name,'UTC','Space');
 liveCameras.push(...[{"city":"SINGAPORE","title":"Sentosa Gateway · current traffic image","photoApi":"singapore","cameraId":"4799","credit":"https://data.gov.sg/datasets/d_6cdb6b405b25aaaacbaf7689bcc6fae0/view","provider":"LTA / data.gov.sg","refreshMinutes":1,"updateUnverified":true},{"city":"GOES-18 · UTC","title":"Pacific · Earth from orbit (GeoColor)","photo":"https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/GEOCOLOR/678x678.jpg","credit":"https://www.star.nesdis.noaa.gov/GOES/fulldisk.php?sat=G18","provider":"CIRA / NOAA","refreshMinutes":10,"space":true},{"city":"SUN · SDO","title":"Solar corona · AIA 193 Å","photo":"https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0193.jpg","credit":"https://sdo.gsfc.nasa.gov/data/","provider":"NASA / SDO / AIA","refreshMinutes":2,"space":true,"updateUnverified":true},{"city":"SUN · SOHO","title":"Solar corona · LASCO C3","photo":"https://soho.nascom.nasa.gov/data/realtime/c3/1024/latest.jpg","credit":"https://soho.nascom.nasa.gov/data/realtime/c3/","provider":"ESA / NASA SOHO · LASCO","refreshMinutes":10,"space":true,"updateUnverified":true}]);
-for(const a of liveCameras)cameraMap[a.city]=a;
+// Legacy iframe entries have no verified commercial-use evidence; retain direct photo sources.
+for(let i=liveCameras.length-1;i>=0;i--)if(liveCameras[i].embed)liveCameras.splice(i,1);
+function cameraKey(a){return a?.id||a?.city;}
+let liveCatalogStamp='';
+function installLiveCatalog(rows){
+ const stamp=JSON.stringify(rows);
+ if(stamp===liveCatalogStamp)return false;
+ liveCatalogStamp=stamp;
+ for(let i=liveCameras.length-1;i>=0;i--)if(liveCameras[i].verifiedLive)liveCameras.splice(i,1);
+ for(const r of rows){
+  if(!Object.hasOwn(cityMap,r.city)){city(r.city,r.timeZone,r.region);cityJapanese[r.city]=r.cityJa;}
+  liveCameras.push({city:r.city,id:'live:'+r.id,title:r.title,embed:r.embedUrl,credit:r.sourceUrl,provider:r.provider,author:r.attribution,license:r.license,licenseUrl:r.rightsUrl,verifiedLive:true,rightsEvidence:r.rightsEvidence,test:r.test});
+ }
+ for(const k of Object.keys(cameraMap))delete cameraMap[k];
+ for(const a of liveCameras){cameraMap[cameraKey(a)]=a;if(!Object.hasOwn(cameraMap,a.city)||a.verifiedLive&&!cameraMap[a.city].verifiedLive)cameraMap[a.city]=a;}
+ return true;
+}
+installLiveCatalog(await (globalThis.DeskClockLiveCatalog?.load()||Promise.resolve([])));
 const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';city('DEVICE',localZone,'Local');
 const previousV88Clock={"world":["TOKYO","NEW YORK","LONDON","PARIS","SINGAPORE","SYDNEY"],"asia":["TOKYO","OSAKA","YOKOHAMA","SHANGHAI","BEIJING","SEOUL","BUSAN","HONG KONG","MACAU","TAIPEI","SINGAPORE","BANGKOK","KUALA LUMPUR","MANILA","JAKARTA","HO CHI MINH CITY","HANOI"],"europe":["LONDON","PARIS","VENICE","AMSTERDAM"],"north":["BOSTON","SAN FRANCISCO","LOS ANGELES","NEW YORK","TORONTO","VANCOUVER","VICTORIA","HONOLULU","HOPE"],"south":["CANELA","ALMA","RIO DE JANEIRO","BUENOS AIRES","FLORIANOPOLIS"],"africa":["DIANI BEACH","CHALE ISLAND","CAPE TOWN","KALAHARI","TEMBE"],"oceania":["FREMANTLE","LYTTELTON","AKAROA","SYDNEY","AUCKLAND","WELLINGTON","TE ANAU"],"business":["TOKYO","SHANGHAI","SEOUL","HONG KONG","SINGAPORE","LONDON","NEW YORK"],"space":["ISS · UTC"],"japan":["TOKYO","OSAKA","YOKOHAMA","KYOTO"]};
 const previousV88Live={"world":["TOKYO","OSAKA","HONG KONG","TAIPEI","MACAU","LONDON","PARIS","HONOLULU","SYDNEY","CAPE TOWN"],"asia":["TOKYO","OSAKA","YOKOHAMA","HONG KONG","TAIPEI","MACAU","KYOTO","TOKYO · SUMIDA","TAIPEI · DUNHUA","HONG KONG · KOWLOON","MT. FUJI","EILAT"],"europe":["LONDON","PARIS","PRAGUE","VIENNA","DARMSTADT","INNSBRUCK","BONN","FLENSBURG","ARENZANO"],"north":["BOSTON","SAN FRANCISCO","LOS ANGELES","HONOLULU","HONOLULU · ALA MOANA","BEAVER ISLAND","AKUMAL","APEX MOUNTAIN","YELLOWSTONE","YOSEMITE"],"south":["CANELA","ALMA","PORTILLO","PARANAL"],"africa":["DIANI BEACH","CHALE ISLAND","CAPE TOWN"],"oceania":["FREMANTLE","LYTTELTON","AKAROA","SYDNEY","QUEENSTOWN","TAUPŌ"],"business":["TOKYO","OSAKA","HONG KONG","TAIPEI","MACAU","LONDON","PARIS","HONOLULU","SYDNEY"],"space":["ISS · UTC"],"japan":["TOKYO","OSAKA","YOKOHAMA","KYOTO","TOKYO · SUMIDA","MT. FUJI"]};
@@ -476,16 +495,16 @@ if(!new URLSearchParams(location.hash.slice(1)).has('set')){
 }
 if(!new URLSearchParams(location.hash.slice(1)).has('set')&&state.mode==='normal'&&[previousV85Clock,previousV87Clock,previousV88Clock].some(p=>JSON.stringify(state.cities)===JSON.stringify(p[state.preset])))state.cities=(presets.find(x=>x[0]===state.preset)?.[3]||state.cities).slice();
 if(state.preset==='space'&&JSON.stringify(state.cities)==='["ISS · UTC"]'&&!new URLSearchParams(location.hash.slice(1)).has('set'))state.cities=presets.find(p=>p[0]==='space')[3].slice();
-state.cities=[...new Set(state.cities.filter(c=>cityMap[c]))];if(!state.cities.length)state.cities=['TOKYO'];if(!state.cams||typeof state.cams!=='object'||Array.isArray(state.cams))state.cams={};for(const k of Object.keys(state.cams))if(state.cams[k]!=='none'&&!cameraMap[state.cams[k]])delete state.cams[k];if(!presets.some(p=>p[0]===state.preset)&&!(/^my\d+$/.test(state.preset)&&state.my[+state.preset.slice(2)]))state.preset='world';let cards=[],activePlayback=null,editing=-1,wake=null,wanted=false;
+state.cities=[...new Set(state.cities.filter(c=>cityMap[c]))];if(!state.cities.length)state.cities=['TOKYO'];if(!state.cams||typeof state.cams!=='object'||Array.isArray(state.cams))state.cams={};for(const k of Object.keys(state.cams))if(state.cams[k]!=='none'&&!validReference(k,state.cams[k])&&!cameraMap[state.cams[k]])delete state.cams[k];if(!presets.some(p=>p[0]===state.preset)&&!(/^my\d+$/.test(state.preset)&&state.my[+state.preset.slice(2)]))state.preset='world';let cards=[],activePlayback=null,editing=-1,wake=null,wanted=false;
 state.en=location.pathname.startsWith('/en/');try{localStorage.setItem('desk-clock-language',state.en?'en':'ja')}catch{}
 function persist(){try{localStorage.setItem('desk-live-preview-v8',JSON.stringify(state));localStorage.setItem('desk-clock-language',state.en?'en':'ja')}catch{}}
 function selectOptions(){let p=$('#preset');p.replaceChildren();for(const x of (state.mode!=='normal'?livePresets.map(y=>[y[0],'',y[1],y[2]]):presets)){p.add(new Option(x[2],x[0]));}state.my.forEach((x,i)=>{p.add(new Option(x.name,'my'+i))});p.value=state.preset;if(p.selectedIndex<0){p.value='world';state.preset='world'}}
 function renderLabels(){document.documentElement.lang=state.en?'en':'ja';document.querySelectorAll('[data-ja]').forEach(x=>x.textContent=state.en?x.dataset.en:x.dataset.ja);const mode=$('#mode');mode.replaceChildren();for(const [value,ja,en] of [['normal','通常','Clock'],['live','風景','Scenery'],['full','全画面','Full']])mode.add(new Option(en,value));mode.value=state.mode;
-$('#display').textContent=state.digital?'Analog':'Digital';$('#lang').textContent=state.en?'日本語':'English';$('#save').textContent=tr('プリセット保存','Save preset');$('#share').textContent=tr('共有','Share');$('#preview').textContent=tr('広告未配信','No ads');$('#ad').textContent=tr('広告掲載予定枠　320 × 50 px','Reserved ad space · 320 × 50 px');$('#about').textContent=tr('使い方・映像の利用条件','Help & camera terms');$('#terms').textContent=tr('都市名で時計とカメラを変更、＋で追加、−で削除。全都市を選択できます。映像は同じ都市に限定します。⇄ は同じ都市の別カメラ・写真に切り替え。候補が1つの場合は切替できません。動画は配信元プレイヤーで自動再生、静止画は表示された間隔で自動更新します。プリセットを変更しても表示モードを維持し、カメラのない都市は参考写真があれば表示します。時計は常に左、映像は右。縦組みを解除するとウィンドウ幅に合わせて複数の時計と映像を配置します。','Select any clock city. + to add, − to remove. Images are limited to that city. ⇄ switches to another local camera or reference photo; disabled if there is no alternative. Video players autoplay; still images refresh at the displayed interval. Changing presets keeps the current mode. Presets with no available camera show a notice. Clocks stay to the left of their video. Turn off Vertical for a responsive camera wall.');$('#limits').textContent=tr('非公開の確認用。公開ライブ配信の公式プレイヤーを利用しており、商用利用は未確認です。自動再生・埋め込み可否は配信元と端末に依存し、広告は配信しません。映像名をクリックすると配信元を開けます。Windyのタイムラプスと表示できなかったPort of Camsを除外。静止画は指定間隔で再取得します。YouTube・Windy・再生マーク付きサムネイルは採用していません。SpaceはUTCの時計とNOAA衛星の地球画像、NASA太陽観測画像、地上の天文台画像（ISS映像ではない）を表示。Sceneryでは指定の都市のカメラが未選択・取得不能の場合、現地の太陽高度に応じた過去の実写参考写真（ライブではない）を表示。写真の出典、著作者とライセンスを表示。Unsplash・Pexelsの個別に確認した無料写真も使用。写真は各都市10〜20枚、昼夜各5枚を目標に、不足都市を優先して追加検索します（表示中のみ。取得制限時は延期）。写真は現在の撮影画像ではありません。全配信の連続更新は保証されません。静止画の実際の撮影時刻・更新頻度は配信元に依存します。端末や配信元によって停止する場合があります。','Private review only. Official public video players; commercial rights not verified. Autoplay and embedding depend on the broadcaster and device. No ads. Select a video title to open its source. Removed Windy time-lapses and unavailable Port of Cams feeds. Still photos are requested at the displayed interval; YouTube, Windy and play-icon thumbnails are excluded. Space shows UTC clocks with NOAA satellite, NASA solar, and ground observatory images (not ISS footage). Scenery uses licensed historical day/night reference photos for selected cities when a camera is unavailable. These are not current images. Individually selected free Unsplash and Pexels photographs are also included. The automatic Commons category search prioritizes locations short of 10–20 photos (target five each day and night); it operates while the page is open and backs off on rate limits. Attribution and license are shown. Continuous updates of every feed are not guaranteed. Actual capture time and update frequency depend on the provider. Playback or refresh may be interrupted.');
+$('#display').textContent=state.digital?'Analog':'Digital';$('#lang').textContent=state.en?'日本語':'English';$('#save').textContent=tr('プリセット保存','Save preset');$('#share').textContent=tr('共有','Share');$('#preview').textContent=tr('広告未配信','No ads');$('#ad').textContent=tr('広告掲載予定枠　320 × 50 px','Reserved ad space · 320 × 50 px');$('#about').textContent=tr('使い方・映像の利用条件','Help & camera terms');$('#terms').textContent=tr('都市名で時計とカメラを変更、＋で追加、−で削除。全都市を選択できます。映像は同じ都市に限定します。⇄ は同じ都市の別カメラ・写真に切り替え。候補が1つの場合は切替できません。動画は配信元プレイヤーで自動再生、静止画は表示された間隔で自動更新します。プリセットを変更しても表示モードを維持し、カメラのない都市は参考写真があれば表示します。時計は常に左、映像は右。縦組みを解除するとウィンドウ幅に合わせて複数の時計と映像を配置します。','Select any clock city. + to add, − to remove. Images are limited to that city. ⇄ switches to another local camera or reference photo; disabled if there is no alternative. Video players autoplay; still images refresh at the displayed interval. Changing presets keeps the current mode. Presets with no available camera show a notice. Clocks stay to the left of their video. Turn off Vertical for a responsive camera wall.');$('#limits').textContent=tr('ライブ映像は商用・広告付きサイトへの埋め込み許可と連続再生を確認した配信のみ追加します。利用条件・出典はクレジットから確認できます。配信停止や端末による再生制限がある場合は、別の配信または参考写真を選んでください。参考写真はライブではありません。','Live video is added only after commercial and ad-supported embedding permission and continuous playback have been verified. Open credits for the source and terms. If a stream stops or is restricted on your device, select another stream or a reference photo. Reference photos are not live.');
 selectOptions();wakeLabel();}
 function cityRoot(name){return String(name||'').split(' · ')[0];}
 function sameCity(name,a){return !!a&&cityRoot(name)===cityRoot(a.city);}
-function localCameraList(name){return liveCameras.filter(a=>sameCity(name,a)).sort((a,b)=>Number(b.city===name)-Number(a.city===name));}
+function localCameraList(name){return liveCameras.filter(a=>sameCity(name,a)).sort((a,b)=>Number(!!b.verifiedLive)-Number(!!a.verifiedLive)||Number(b.city===name)-Number(a.city===name));}
 function defaultCamera(name){return localCameraList(name)[0]||null;}
 const unavailableCameras=new Set();
 function sourceKey(a){return a?(a.photo||a.embed||(a.photoApi+':'+a.cameraId)):null}
@@ -495,11 +514,11 @@ function referenceChoice(name){return validReference(name,state.cams[name])?stat
 function preferredCamera(name){
  const key=state.cams[name];
  if(key==='none'||validReference(name,key))return null;
- const a=cameraMap[key];return sameCity(name,a)&&!unavailableCameras.has(a.city)?a:null;
+ const a=cameraMap[key];return sameCity(name,a)&&!unavailableCameras.has(cameraKey(a))?a:null;
 }
 function cameraAssignments(names=state.cities){
  const result=new Map(),used=new Set();
- const reserve=(name,a)=>{if(!sameCity(name,a)||used.has(sourceKey(a))||unavailableCameras.has(a.city))return false;result.set(name,a);used.add(sourceKey(a));return true};
+ const reserve=(name,a)=>{if(!sameCity(name,a)||used.has(sourceKey(a))||unavailableCameras.has(cameraKey(a)))return false;result.set(name,a);used.add(sourceKey(a));return true};
  const enabled=name=>state.cams[name]!=='none'&&!validReference(name,state.cams[name]);
  // Native cameras reserved first, even if saved data contains another city's old selection.
  for(const name of names){if(!enabled(name))continue;const a=preferredCamera(name)||cameraMap[name];if(a?.city===name)reserve(name,a);}
@@ -513,12 +532,12 @@ function isPhoto(a){return !!(a&&(a.photo||a.photoApi||a.photoEmbed))}
 function cameraLabel(a){return isPhoto(a)?'PHOTO':a.officialPage?'LIVE · SOURCE':'LIVE'}
 function displayKey(name,a=chosenCamera(name)){return sourceKey(a)||(state.cams[name]==='none'?'none':validReference(name,referenceChoice(name))?referenceChoice(name):'unavailable');}
 function localChoices(name){
- const used=usedCameraKeys(name),out=localCameraList(name).filter(a=>!unavailableCameras.has(a.city)&&!used.has(sourceKey(a))).map(a=>a.city);
+ const used=usedCameraKeys(name),out=localCameraList(name).filter(a=>!unavailableCameras.has(cameraKey(a))&&!used.has(sourceKey(a))).map(cameraKey);
  if(officialGallery(name).length)out.push('tourism');else {if(referencePhotos[name])out.push('reference');if(referenceAlternates[name])out.push('reference-alt');}
  return out;
 }
 function cameraCycle(name,current){
- const pool=localChoices(name),key=current?.city||referenceChoice(name);
+ const pool=localChoices(name),key=cameraKey(current)||referenceChoice(name);
  if(key==='tourism'&&officialGallery(name).length>1)return 'tourism';
  if(pool.length<2&&pool.includes(key))return null;
  const i=pool.indexOf(key);return pool.length?pool[(i+1)%pool.length]:null;
@@ -527,7 +546,7 @@ function normalizeCameras(){
  for(const [name,key] of Object.entries(state.cams)){if(officialGallery(name).length&&(key==='reference'||key==='reference-alt'))state.cams[name]='tourism';else if(key!=='none'&&!validReference(name,key)&&!sameCity(name,cameraMap[key]))delete state.cams[name];}
  // Keep manual reference choices, but never store an unrelated camera.
  const assigned=cameraAssignments();
- for(const [name,a] of assigned){if(state.cams[name]==='none'||validReference(name,state.cams[name]))continue;if(a&&a.city!==name)state.cams[name]=a.city;else if(!preferredCamera(name)||a)delete state.cams[name];}
+ for(const [name,a] of assigned){if(state.cams[name]==='none'||validReference(name,state.cams[name]))continue;if(a&&preferredCamera(name))state.cams[name]=cameraKey(a);else if(a&&a.city!==name)state.cams[name]=cameraKey(a);else delete state.cams[name];}
 }
 function syncSwitch(c,el,a=chosenCamera(c.name)){
  const sw=el.querySelector('.switch');sw.hidden=false;sw.textContent='⇄';sw.disabled=!cameraCycle(c.name,a);
@@ -578,6 +597,7 @@ function showCreditDialog(name,p){
  row(tr('ライセンス','License'),p.license|| (p.creditPending?tr('要確認','Needs review'):''),p.licenseUrl);
  row(tr('日付','Date'),p.date?[p.dateType,p.date].filter(Boolean).join(' · '):'');
  row(tr('出典','Original source'),p.credit,p.credit);
+ if(p.verifiedLive){row(tr('利用条件','Usage terms'),p.rightsEvidence,p.licenseUrl);row(tr('再生確認','Playback checked'),p.test?.checkedAt);row(tr('検証内容','Verification'),p.test?.notes);}
  if(p.resized)row(tr('加工','Changes'),tr('画像を縮小','Image resized'));
  if(p.creditPending)row(tr('利用条件','Usage'),tr('プレビュー・権利要確認','Preview · rights to review'));
  if(p.updateUnverified)row(tr('更新状況','Refresh status'),tr('更新未確認','Update unverified'));
@@ -661,7 +681,7 @@ function makeCamera(c,el){
    probe.referrerPolicy=img.referrerPolicy;
    probe.onload=()=>{if(stopped||id!==serial)return;clearTimeout(probeTimeout);img.src=probe.src;img.hidden=false;message.hidden=true;loaded=true;failures=0;badge.textContent=label+(captureTime?' · '+captureTime.slice(11,16):'');if(changed)badge.textContent=badge.textContent.replace(tr(' · 更新未確認',' · Update unverified'),'');el.dataset.cameraStatus='photo-loaded';if(captureTime)el.dataset.captureTime=captureTime;el.dataset.lastFetch=new Date().toISOString();el.dataset.fetchCount=String(Number(el.dataset.fetchCount||0)+1);badge.title=tr('最終画像取得: ','Last image received: ')+new Date().toLocaleTimeString();};
    probe.onerror=()=>{if(stopped||id!==serial)return;clearTimeout(probeTimeout);badge.textContent=tr('静止画 · 更新失敗','PHOTO · Refresh failed');el.dataset.cameraStatus='photo-refresh-failed';if(!loaded||++failures>=2){
-     unavailableCameras.add(a.city);stopped=true;clearInterval(timer);state.cams[c.name]=officialGallery(c.name).length?'tourism':referencePhotos[c.name]?'reference':undefined;c.cameraKey=displayKey(c.name,null);el.dataset.cameraKey='';el.dataset.cameraStatus='unavailable';el.classList.add('clock-only');camera.hidden=true;if(!showReference(c,el))cameraNote(c,el);el.querySelector('.city').title=tr('画像取得不可・都市名から別カメラを選択','Image unavailable · select another camera via city');
+     unavailableCameras.add(cameraKey(a));stopped=true;clearInterval(timer);state.cams[c.name]=officialGallery(c.name).length?'tourism':referencePhotos[c.name]?'reference':undefined;c.cameraKey=displayKey(c.name,null);el.dataset.cameraKey='';el.dataset.cameraStatus='unavailable';el.classList.add('clock-only');camera.hidden=true;if(!showReference(c,el))cameraNote(c,el);el.querySelector('.city').title=tr('画像取得不可・都市名から別カメラを選択','Image unavailable · select another camera via city');
     }};
    try{
     let src=a.photo;
@@ -685,7 +705,7 @@ function makeCamera(c,el){
   c.cleanup=()=>{stopped=true;clearInterval(timer);clearTimeout(probeTimeout);img.remove();};
   return;
  }
- el.dataset.cameraStatus='source-player';const iframe=document.createElement('iframe');iframe.src=a.embed;iframe.title=a.title;iframe.allow='autoplay; fullscreen; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';frame.append(iframe);
+ el.dataset.cameraStatus='source-player';const iframe=document.createElement('iframe');iframe.src=a.embed;iframe.title=a.title;iframe.allow='autoplay; fullscreen; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.addEventListener('error',()=>{unavailableCameras.add(cameraKey(a));delete state.cams[c.name];render();},{once:true});frame.append(iframe);
  setCompactCredit(bar,c.name,{...a,title:locationPrefix+a.title,source:a.provider==='Queenstown.com'?'Live Queenstown webcams by Queenstown.com':a.provider});
  const timer=a.photoEmbed&&a.refreshMinutes?setInterval(()=>{iframe.src=a.embed},a.refreshMinutes*60000):null;
  c.cleanup=()=>{if(timer)clearInterval(timer);iframe.remove();};
@@ -705,7 +725,7 @@ function fillCameraOptions(){
  const select=$('#cameraSelect'),name=$('#citySelect').value;select.hidden=state.mode==='normal';select.replaceChildren();
  const used=usedCameraKeys(name),auto=defaultCamera(name);
  select.add(new Option(auto?'Auto · '+cameraLabel(auto):referencePhotos[name]?'Auto · PHOTO':'Auto · No local camera','auto'));
- for(const a of localCameraList(name)){if(unavailableCameras.has(a.city))continue;const option=new Option(cityLabel(a.city)+' · '+cameraLabel(a),a.city);option.disabled=used.has(sourceKey(a));select.add(option);}
+ for(const a of localCameraList(name)){if(unavailableCameras.has(cameraKey(a)))continue;const option=new Option(a.title+' · '+cameraLabel(a),cameraKey(a));option.disabled=used.has(sourceKey(a));select.add(option);}
  if(officialGallery(name).length)select.add(new Option(tr('風景・観光写真','Scenic / tourism photos')+' · '+officialGallery(name).length,'tourism'));
  if(referencePhotos[name]&&!officialGallery(name).length)select.add(new Option('Reference · PHOTO','reference'));
  if(referenceAlternates[name]&&!officialGallery(name).length)select.add(new Option('Reference 2 · PHOTO','reference-alt'));
@@ -772,4 +792,12 @@ function refreshTourismFeed(){
  sc.onerror=()=>sc.remove();document.head.append(sc);
 }
 refreshTourismFeed();setInterval(refreshTourismFeed,6*60*60000);
+async function refreshLiveCatalog(){
+ const rows=await (globalThis.DeskClockLiveCatalog?.load()||Promise.resolve([]));
+ if(!installLiveCatalog(rows))return;
+ regions.splice(0,regions.length,...[...new Set(Object.values(cityMap).map(x=>x.region))].sort());
+ const pos=scrollY;render();scrollTo(0,pos);
+}
+setInterval(refreshLiveCatalog,6*60*60000);
+})().catch(error=>console.error('Desk Clock startup',error));
 </script></body></html>
