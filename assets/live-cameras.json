@@ -1,5 +1,66 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T09:30:00Z",
-  "cameras": []
+  "updatedAt": "2026-12-31T09:36:00Z",
+  "cameras": [
+    {
+      "id": "sydney-bondi-watchthiscam",
+      "status": "pending",
+      "type": "iframe",
+      "city": "SYDNEY",
+      "cityJa": "シドニー",
+      "region": "Oceania",
+      "timeZone": "Australia/Sydney",
+      "title": "Bondi Beach",
+      "provider": "Watch This Cam / IPCamLive",
+      "sourceUrl": "https://www.watchthiscam.com/cam/bondi-beach-sydney",
+      "embedUrl": "https://www.watchthiscam.com/embed/bondi-beach-sydney",
+      "rightsUrl": "https://proxy1.ipcamlive.com/terms",
+      "rightsEvidence": "Watch This Cam publishes a free iframe for any web page, but IPCamLive terms distinguish camera account owners from viewers and domain lock is possible. Specific operator authorization for commercial advertising-supported external sites is not confirmed. See https://www.watchthiscam.com/widget and https://www.ipcamlive.com/.",
+      "rightsCheckedAt": "2026-12-31T09:36:00Z",
+      "license": "Pending camera-owner permission",
+      "attribution": "Bondi Beach, Sydney / Watch This Cam (operator credit to verify)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": false,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Directory identifies IPCamLive rather than YouTube and describes live video; actual embedded video, mute autoplay, non-YouTube player, and iPad not verified. Do not enable until rights and playback verified."
+      }
+    },
+    {
+      "id": "yellowstone-old-faithful-nps",
+      "status": "pending",
+      "type": "iframe",
+      "city": "YELLOWSTONE",
+      "cityJa": "イエローストーン",
+      "region": "North America",
+      "timeZone": "America/Denver",
+      "title": "Old Faithful and Upper Geyser Basin",
+      "provider": "National Park Service / Yellowstone Forever",
+      "sourceUrl": "https://www.nps.gov/media/webcam/view.htm?id=AF555E5C-BE40-FE91-52E98E0EDD833B68",
+      "embedUrl": null,
+      "rightsUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "rightsEvidence": "NPS identifies an active livestream and credits Canon USA and Yellowstone Forever support; NPS disclaimer warns that third-party material is not necessarily public domain. Specific commercial embedding permission and official external player URL are not confirmed.",
+      "rightsCheckedAt": "2026-12-31T09:36:00Z",
+      "license": "Pending rights verification",
+      "attribution": "National Park Service / Yellowstone Forever (exact credit to verify)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": false,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Official page describes live video, not actual verified playback. External embed URL, underlying player, autoplay, and iPad unknown."
+      }
+    }
+  ]
 }
