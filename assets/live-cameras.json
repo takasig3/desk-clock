@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T09:36:00Z",
+  "updatedAt": "2027-01-01T09:45:13Z",
   "cameras": [
     {
       "id": "sydney-bondi-watchthiscam",
@@ -60,6 +60,66 @@
         "playedSeconds": 0,
         "checkedAt": null,
         "notes": "Official page describes live video, not actual verified playback. External embed URL, underlying player, autoplay, and iPad unknown."
+      }
+    },
+    {
+      "id": "honolulu-lewers-portofcams",
+      "status": "pending",
+      "type": "iframe",
+      "city": "HONOLULU",
+      "cityJa": "ホノルル",
+      "region": "North America",
+      "timeZone": "Pacific/Honolulu",
+      "title": "Lewers Street, Waikiki",
+      "provider": "Port of Cams",
+      "sourceUrl": "https://portofcams.com/cameras/east-lewers-st/",
+      "embedUrl": "https://portofcams.com/embed/east-lewers-st/",
+      "rightsUrl": "https://portofcams.com/terms/",
+      "rightsEvidence": "Provider owns the camera and offers an official iframe free for any site. Terms dated 2026-03-09 section 7 pre-authorizes official embed codes with the included credit line intact; section 5 prohibits commercial use without permission. Explicit ad-supported multi-camera site permission remains unconfirmed. The supplied external credit line includes two links and the existing compact credit UI has not been shown to preserve it intact. See source page and https://portofcams.com/embed/.",
+      "rightsCheckedAt": "2027-01-01T09:45:13Z",
+      "license": "Official embed permission; commercial/advertising scope pending",
+      "attribution": "Lewers Street, Waikiki live camera via Port of Cams (retain both original linked credits from official snippet)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": true,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Provider describes its own HLS stream, not YouTube (https://portofcams.com/new-years-eve-live-cams/). Official iframe URL could not be opened via web lookup. Actual iframe backend, continuous playback, muted autoplay, production origin restrictions and iPad untested. No actual playback test completed; runtime DNS access unavailable."
+      }
+    },
+    {
+      "id": "hope-alaska-portofcams",
+      "status": "pending",
+      "type": "iframe",
+      "city": "HOPE",
+      "cityJa": "ホープ",
+      "region": "North America",
+      "timeZone": "America/Anchorage",
+      "title": "Hope, Alaska",
+      "provider": "Port of Cams",
+      "sourceUrl": "https://portofcams.com/cameras/hope-alaska/",
+      "embedUrl": "https://portofcams.com/embed/hope-alaska/",
+      "rightsUrl": "https://portofcams.com/terms/",
+      "rightsEvidence": "Provider owns the camera and offers an official iframe free for any site. Terms dated 2026-03-09 section 7 pre-authorizes official embed codes with the included credit line intact; section 5 prohibits commercial use without permission. Explicit ad-supported multi-camera site permission remains unconfirmed. The supplied external credit line includes two links and the existing compact credit UI has not been shown to preserve it intact. See source page and https://portofcams.com/embed/.",
+      "rightsCheckedAt": "2027-01-01T09:45:13Z",
+      "license": "Official embed permission; commercial/advertising scope pending",
+      "attribution": "Hope, Alaska live camera via Port of Cams (retain both original linked credits from official snippet)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": true,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Provider identifies its own 24-hour stream server and a separate parallel YouTube broadcast. Which backend the official embed uses, actual continuous playback, muted autoplay, production origin restrictions and iPad untested. No actual playback test completed; runtime DNS access unavailable."
       }
     }
   ]
