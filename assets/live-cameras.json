@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T09:45:13Z",
+  "updatedAt": "2027-01-02T09:45:12Z",
   "cameras": [
     {
       "id": "sydney-bondi-watchthiscam",
@@ -120,6 +120,66 @@
         "playedSeconds": 0,
         "checkedAt": null,
         "notes": "Provider identifies its own 24-hour stream server and a separate parallel YouTube broadcast. Which backend the official embed uses, actual continuous playback, muted autoplay, production origin restrictions and iPad untested. No actual playback test completed; runtime DNS access unavailable."
+      }
+    },
+    {
+      "id": "seoul-bukhansan-baegundae-knps",
+      "status": "pending",
+      "type": "iframe",
+      "city": "SEOUL",
+      "cityJa": "ソウル",
+      "region": "Asia",
+      "timeZone": "Asia/Seoul",
+      "title": "Bukhansan National Park — Baegundae",
+      "provider": "Korea National Park Service",
+      "sourceUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+      "embedUrl": null,
+      "rightsUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000186",
+      "rightsEvidence": "Official KNPS real-time video list includes Bukhansan Baegundae. Copyright policy section 1 permits free reuse of works marked KOGL Type 1, with specific source credit; section 2 requires prior consultation for unmarked material. The camera-specific mark and explicit permission for commercial/ad-supported external embedding are not verified. Section 3 requests a link to the copyright policy for direct links. Korea Meteorological Administration also publishes KNPS live video of other parks at https://www.weather.go.kr/gangwon/maple/cctv_knps.php; this does not establish permission for Desk Clock.",
+      "rightsCheckedAt": "2027-01-02T09:45:12Z",
+      "license": "Pending camera-specific KOGL Type 1 or equivalent permission",
+      "attribution": "Korea National Park Service / Bukhansan Baegundae (exact required credit and policy link placement pending)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": false,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Official source identifies live video. No official external iframe URL found, backend and actual playback not verified. External autoplay, domain restrictions, and iPad untested. Runtime DNS requests failed; no playback check date recorded."
+      }
+    },
+    {
+      "id": "shelbyville-weather-couchtourist",
+      "status": "pending",
+      "type": "iframe",
+      "city": "SHELBYVILLE",
+      "cityJa": "シェルビービル（テネシー州）",
+      "region": "North America",
+      "timeZone": "America/Chicago",
+      "title": "Shelbyville Weather View",
+      "provider": "CouchTourist (underlying camera operator unverified)",
+      "sourceUrl": "https://couchtourist.com/cams/united-states/tennessee/shelbyville-weather-view/",
+      "embedUrl": "https://couchtourist.com/embed/cam/81948/",
+      "rightsUrl": "https://couchtourist.com/embed/",
+      "rightsEvidence": "Provider's embed instructions state free embedding on any site subject to preserving the credit link. The specific camera owner's rights and the provider's authority to grant ad-supported commercial embedding have not been established. Official snippet includes a separate linked credit below the iframe; compatibility of exact visible credit with Desk Clock UI not verified.",
+      "rightsCheckedAt": "2027-01-02T09:45:12Z",
+      "license": "Free provider iframe; underlying rights and commercial scope pending",
+      "attribution": "Live cam via CouchTourist (original linked camera-page credit must remain intact)",
+      "commercialEmbeddable": false,
+      "adSupportedSiteAllowed": false,
+      "free": true,
+      "noYouTube": false,
+      "continuousVideo": false,
+      "test": {
+        "externalEmbed": false,
+        "autoplayMuted": false,
+        "playedSeconds": 0,
+        "checkedAt": null,
+        "notes": "Official source gives HTTPS iframe and describes farmland near Shelbyville, Tennessee. Direct iframe lookup failed, and runtime DNS failed. Camera operator, non-YouTube backend, actual live continuous video (versus snapshots), muted autoplay, domain restrictions and iPad not verified. No playback check date recorded."
       }
     }
   ]
